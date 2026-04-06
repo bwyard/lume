@@ -1,0 +1,32 @@
+#!/usr/bin/env node
+
+// commit-msg hook — enforces conventional commits format
+// Install: git config core.hooksPath .githooks
+
+const fs = require('fs');
+
+const message = fs.readFileSync(process.argv[2], 'utf8').trim();
+
+// Allow merge commits and revert commits
+if (message.startsWith('Merge ') || message.startsWith('Revert ')) process.exit(0);
+
+const TYPES = ['feat', 'fix', 'docs', 'style', 'refactor', 'test', 'chore', 'perf', 'ci', 'build'];
+const pattern = new RegExp(`^(${TYPES.join('|')})(\\(.+\\))?: .{1,72}`);
+
+if (!pattern.test(message)) {
+  process.stderr.write([
+    '',
+    '  Invalid commit message format.',
+    '  Must follow Conventional Commits:',
+    '',
+    '    feat(scope): short description',
+    '    fix(govee): handle device timeout',
+    '    docs(adr): add ADR-006',
+    '',
+    `  Types: ${TYPES.join(', ')}`,
+    '',
+  ].join('\n'));
+  process.exit(1);
+}
+
+process.exit(0);
