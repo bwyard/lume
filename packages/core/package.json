@@ -1,0 +1,35 @@
+{
+  "name": "@lume/core",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./testing": {
+      "import": "./dist/testing/index.js",
+      "types": "./dist/testing/index.d.ts"
+    },
+    "./testing/contracts": {
+      "import": "./dist/testing/contracts/index.js",
+      "types": "./dist/testing/contracts/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "@biomejs/biome": "^1.9.4",
+    "fast-check": "^3.0.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "@microsoft/api-extractor": "^7.0.0"
+  }
+}
